@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Aloo 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#1769ff;
+  --dark:#12294d;
+  --yellow:#ffd83d;
+  --cream:#fffbea;
+  --pink:#ffd6e7;
+  --red:#e63946;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Quicksand',sans-serif;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    linear-gradient(rgba(23,105,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,105,255,.05) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display',serif;
+}
+
+h1{
+  font-size:clamp(3rem,13vw,6rem);
+  line-height:.9;
+}
+
+h2{
+  font-size:clamp(2rem,8vw,3.8rem);
+}
+
+.hand{
+  font-family:'Caveat',cursive;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:55px 18px;
+  align-items:center;
+  justify-content:center;
+}
+
+.page.active{display:flex}
+
+.card{
+  width:min(760px,100%);
+  background:rgba(255,255,255,.97);
+  border:3px solid var(--dark);
+  border-radius:28px;
+  padding:30px 22px;
+  box-shadow:8px 8px 0 var(--blue);
+}
+
+.center{text-align:center}
+
+.note{
+  background:#fff0a8;
+  border:2px solid var(--dark);
+  border-radius:10px;
+  padding:16px 20px;
+  margin:20px auto;
+  max-width:520px;
+  font-family:'Caveat',cursive;
+  font-size:1.45rem;
+  transform:rotate(-2deg);
+}
+
+.file{
+  background:#f4f7ff;
+  border:2px dashed var(--blue);
+  border-radius:15px;
+  padding:18px;
+  margin:20px 0;
+}
+
+.btn{
+  border:3px solid var(--dark);
+  background:var(--blue);
+  color:white;
+  padding:13px 19px;
+  margin:7px 4px;
+  border-radius:15px;
+  font-weight:700;
+  font-size:1rem;
+  box-shadow:5px 5px 0 var(--dark);
+  cursor:pointer;
+  transition:.15s;
+}
+
+.btn:hover{
+  transform:translate(-2px,-2px);
+}
+
+.yellow{
+  background:var(--yellow);
+  color:var(--dark);
+}
+
+.doodle{
+  position:fixed;
+  z-index:-1;
+  color:var(--blue);
+  opacity:.55;
+  font-size:1.4rem;
+  pointer-events:none;
+  font-family:'Caveat',cursive;
+}
+
+.d1{top:6%;left:3%;transform:rotate(-8deg)}
+.d2{top:17%;right:4%;transform:rotate(8deg)}
+.d3{top:37%;left:2%;color:var(--red);transform:rotate(-10deg)}
+.d4{top:52%;right:3%;transform:rotate(7deg)}
+.d5{bottom:22%;left:4%;transform:rotate(6deg)}
+.d6{bottom:8%;right:4%;transform:rotate(-7deg)}
+.d7{top:68%;left:38%;color:#c28b00}
+.d8{top:4%;left:45%;color:#c28b00}
+
+.stamp{
+  display:inline-block;
+  border:3px solid var(--red);
+  color:var(--red);
+  padding:6px 10px;
+  font-family:'Caveat',cursive;
+  font-weight:bold;
+  transform:rotate(-5deg);
+}
+
+.loading{
+  height:17px;
+  border:3px solid var(--dark);
+  border-radius:20px;
+  overflow:hidden;
+  background:#e4edff;
+  margin:20px 0;
+}
+
+.loading-bar{
+  width:0;
+  height:100%;
+  background:var(--yellow);
+  transition:1.2s;
+}
+
+.stat{margin:20px 0}
+
+.stat-title{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+}
+
+.bar{
+  height:17px;
+  border:3px solid var(--dark);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  background:var(--yellow);
+}
+
+.face-box{
+  background:#fff0a8;
+  border:3px solid var(--dark);
+  padding:22px;
+  border-radius:20px;
+}
+
+#noButton{transition:.15s}
+
+.upload-area{
+  display:none;
+  margin-top:20px;
+}
+
+.photo-preview img{
+  max-width:100%;
+  max-height:400px;
+  border-radius:15px;
+  border:3px solid var(--blue);
+  margin-top:15px;
+}
+
+.cake-area{
+  min-height:350px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+}
+
+.cake{
+  position:relative;
+  width:300px;
+  height:210px;
+}
+
+.cake-body{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  width:280px;
+  height:125px;
+  background:#f6b6d2;
+  border:4px solid var(--dark);
+  border-radius:0 0 25px 25px;
+}
+
+.cake-top{
+  position:absolute;
+  top:35px;
+  left:10px;
+  width:280px;
+  height:70px;
+  background:var(--pink);
+  border:4px solid var(--dark);
+  border-radius:50%;
+  z-index:3;
+}
+
+.cream{
+  position:absolute;
+  top:72px;
+  left:10px;
+  width:280px;
+  height:32px;
+  background:white;
+  border:3px solid var(--dark);
+  border-radius:50%;
+  z-index:4;
+}
+
+.candle{
+  display:none;
+  position:absolute;
+  bottom:145px;
+  width:15px;
+  height:55px;
+  background:var(--yellow);
+  border:3px solid var(--dark);
+  z-index:8;
+}
+
+.c1{left:100px}
+.c2{left:143px}
+.c3{left:186px}
+
+.flame{
+  display:none;
+  position:absolute;
+  top:-29px;
+  left:-5px;
+  width:20px;
+  height:27px;
+  background:#ff9f1c;
+  border:3px solid var(--dark);
+  border-radius:50%;
+}
+
+.sprinkle,.cherry{
+  display:none;
+  position:absolute;
+  z-index:9;
+  font-size:1.7rem;
+}
+
+.s1{top:45px;left:55px}
+.s2{top:40px;left:135px}
+.s3{top:50px;right:50px}
+
+.cherry{
+  top:15px;
+  left:130px;
+}
+
+.cut-line{
+  display:none;
+  position:absolute;
+  top:50px;
+  left:150px;
+  width:7px;
+  height:160px;
+  background:var(--dark);
+  transform:rotate(15deg);
+  z-index:20;
+}
+
+.gift-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin:30px 0;
+}
+
+.gift{
+  height:145px;
+  position:relative;
+  cursor:pointer;
+}
+
+.box{
+  position:absolute;
+  bottom:0;
+  left:10%;
+  width:80%;
+  height:95px;
+  background:var(--blue);
+  border:4px solid var(--dark);
+}
+
+.lid{
+  position:absolute;
+  top:25px;
+  left:5%;
+  width:90%;
+  height:38px;
+  background:var(--yellow);
+  border:4px solid var(--dark);
+  z-index:2;
+}
+
+.ribbon{
+  position:absolute;
+  bottom:0;
+  left:calc(50% - 10px);
+  width:20px;
+  height:95px;
+  background:var(--yellow);
+  z-index:3;
+}
+
+.final{
+  background:var(--blue);
+  color:white;
+  border:4px solid var(--dark);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:7px 7px 0 var(--yellow);
+}
+
+.final h2{color:var(--yellow)}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(5,20,55,.75);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+  width:min(520px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--cream);
+  border:4px solid var(--dark);
+  border-radius:24px;
+  padding:28px;
+  text-align:center;
+  box-shadow:8px 8px 0 var(--yellow);
+}
+
+.music{
+  position:fixed;
+  right:15px;
+  top:15px;
+  z-index:99;
+  background:var(--yellow);
+  color:var(--dark);
+  border:3px solid var(--dark);
+  border-radius:14px;
+  padding:10px;
+  font-weight:bold;
+}
+
+.confetti{
+  position:fixed;
+  top:-30px;
+  z-index:200;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:600px){
+  .gift-grid{grid-template-columns:1fr}
+  .card{padding:25px 16px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="doodle d1">aloo cut →</div>
+<div class="doodle d2">face reveal?</div>
+<div class="doodle d3">NO.</div>
+<div class="doodle d4">professional yapper</div>
+<div class="doodle d5">😭😭😭</div>
+<div class="doodle d6">why are you so calm</div>
+<div class="doodle d7">Messi's wife ⚽</div>
+<div class="doodle d8">★ 20 AUGUST ★</div>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+🎵 PLAY BIRTHDAY SONG
+</button>
+
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+<div class="card center">
+
+<div style="font-size:5rem">🎁</div>
+
+<div class="note">
+aloo cutie,<br>
+you've officially been summoned.
+</div>
+
+<h1>
+<span style="color:var(--blue)">HELLO,</span><br>
+<span style="color:#c28b00">ALOO.</span>
+</h1>
+
+<p>
+Congratulations on surviving ONE WHOLE YEAR
+of knowing me.
+Honestly impressive.
+</p>
+
+<div class="loading">
+<div class="loading-bar" id="load"></div>
+</div>
+
+<p class="hand">
+Warning: this website contains allegations,
+random nonsense and absolutely no financial investment.
+</p>
+
+<button class="btn yellow" onclick="start()">
+ENTER AT YOUR OWN RISK →
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<div class="card">
+
+<h2>🎂 SO IT'S YOUR BIRTHDAY.</h2>
+
+<p>
+I don't have a bank balance to buy you something,
+so congratulations, you got HTML.
+</p>
+
+<div class="file">
+
+<p><b>Gift value:</b> ₹0</p>
+<p><b>Effort:</b> unnecessarily high</p>
+<p><b>Recipient:</b> Aloo</p>
+<p><b>Birthday:</b> 20 August 💛</p>
+<p><b>Payment method:</b> vibes</p>
+
+</div>
+
+<p class="hand center">
+Apparently HTML counts as a gift.
+Don't question the economics.
+</p>
+
+<div class="center">
+
+<button class="btn yellow" onclick="next(3)">
+NEXT →
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+<div class="card">
+
+<div class="stamp">CONFIDENTIAL</div>
+
+<h2>🕵️ THE ALOO FILES</h2>
+
+<div class="file">
+
+<p><b>Communication method:</b> GIFs + random nonsense</p>
+
+<p><b>Personality:</b> suspiciously calm</p>
+
+<p><b>Face:</b> CLASSIFIED</p>
+
+<p><b>Known crime:</b> being mysterious for absolutely no reason</p>
+
+<p><b>Special ability:</b> disappearing and then returning like nothing happened</p>
+
+<p><b>Current status:</b> birthday boy unfortunately</p>
+
+<p><b>Additional title:</b> Messi's Wife ⚽</p>
+
+</div>
+
+<div class="note">
+
+I've asked approximately 7,000 times for the face reveal.
+
+At this point I'm starting to think
+there is no face.
+</div>
+
+<div class="center">
+
+<button class="btn yellow" onclick="next(4)">
+VIEW STATISTICS →
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<div class="card">
+
+<h2>📊 ALOO STATISTICS</h2>
+
+<div class="stat">
+<div class="stat-title">
+<span>Calmness</span><span>97%</span>
+</div>
+<div class="bar"><div class="fill" style="width:97%"></div></div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+<span>GIF usage</span><span>∞%</span>
+</div>
+<div class="bar"><div class="fill" style="width:100%"></div></div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+<span>Patience</span><span>100%</span>
+</div>
+<div class="bar"><div class="fill" style="width:100%"></div></div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+<span>Face reveal</span><span>0.0001%</span>
+</div>
+<div class="bar"><div class="fill" style="width:1%"></div></div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+<span>Ability to escape my questions</span><span>99%</span>
+</div>
+<div class="bar"><div class="fill" style="width:99%"></div></div>
+</div>
+
+<div class="center">
+
+<button class="btn yellow" onclick="next(5)">
+FACE REVEAL DEPARTMENT →
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+<div class="card center">
+
+<h2>👀 FACE REVEAL DEPARTMENT</h2>
+
+<p>
+It's your birthday.
+Surely today is the day.
+Surely.
+Right?
+</p>
+
+<div class="face-box">
+
+<p class="hand" style="font-size:2rem">
+face reveal?
+</p>
+
+<button class="btn yellow" onclick="uploadBox()">
+YESSSS
+</button>
+
+<button class="btn" id="no" onmouseover="escapeNo()" onclick="escapeNo()">
+NO
+</button>
+
+<p class="hand">
+YOU MUST REVEAL OR I WILL FUCKIN BULLY YOU 😭
+</p>
+
+</div>
+
+<div class="upload-area" id="upload">
+
+<div class="file">
+
+<h3>📸 FINE. SHOW ME.</h3>
+
+<p>
+I know you won't upload your photo,
+so send me a scenery picture from your Gallery 😭
+</p>
+
+<input type="file" accept="image/*" onchange="photo(event)">
+
+<div id="preview"></div>
+
+</div>
+</div>
+
+<button class="btn" onclick="next(6)">
+I'VE GIVEN UP →
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page" id="page6">
+
+<div class="card center">
+
+<h2>📝 IMPORTANT ADMINISTRATIVE MATTERS</h2>
+
+<div class="file">
+
+<p>
+Ngl there are several unresolved issues here.
+</p>
+
+<p>
+1. Face reveal.
+</p>
+
+<p>
+2. Excessive GIF usage.
+</p>
+
+<p>
+3. Why are you so calm all the time?
+</p>
+
+<p>
+4. Who gave you permission to disappear mid-conversation?
+</p>
+
+<p>
+5. Why do you keep getting away with everything?
+</p>
+
+<p>
+Also unfortunately, birthday boy privileges
+do not mean you get to escape questioning.
+</p>
+
+</div>
+
+<button class="btn yellow" onclick="next(7)">
+CONTINUE THE INVESTIGATION →
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 7 -->
+
+<section class="page" id="page7">
+
+<div class="card center">
+
+<h2>⚽ MESSI'S WIFE™</h2>
+
+<div class="file">
+
+<p>
+You call yourself <b>Messi's wife.</b>
+</p>
+
+<p>
+This website has decided that this information
+requires further investigation.
+</p>
+
+<p>
+I have questions.
+You have no answers.
+Perfect.
+</p>
+
+</div>
+
+<button class="btn yellow" onclick="messi()">
+MESSI ⚽
+</button>
+
+<button class="btn" onclick="messi()">
+ME 💀
+</button>
+
+<div id="messiResult"></div>
+
+<button class="btn" onclick="next(8)">
+WHATEVER. NEXT →
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 8 APPLICATION -->
+
+<section class="page" id="page8">
+
+<div class="card center">
+
+<h2>📄 APPLICATION DEPARTMENT</h2>
+
+<div class="file">
+
+<p>
+An extremely questionable application
+has been submitted for your review.
+</p>
+
+<p class="hand" style="font-size:1.8rem">
+Position:
+</p>
+
+<h3>
+PROFESSIONAL ALoo-ANNOYER™
+</h3>
+
+<p>
+The job basically consists of having unlimited
+rights to yap at you, annoy you, send nonsense,
+and disturb your peace.
+</p>
+
+</div>
+
+<button class="btn yellow" onclick="application()">
+REVIEW APPLICANT
+</button>
+
+<div id="appNext" style="display:none">
+
+<button class="btn" onclick="next(9)">
+NEXT →
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 9 CAKE -->
+
+<section class="page" id="page9">
+
+<div class="card center">
+
+<h2>🎂 BUILD YOUR CAKE</h2>
+
+<p>
+Birthday boy, decorate your own cake.
+I'm trusting you with this responsibility.
+God help us.
+</p>
+
+<div class="cake-area">
+
+<div class="cake">
+
+<div class="cake-top"></div>
+<div class="cake-body"></div>
+<div class="cream"></div>
+
+<div class="candle c1"><div class="flame"></div></div>
+<div class="candle c2"><div class="flame"></div></div>
+<div class="candle c3"><div class="flame"></div></div>
+
+<div class="sprinkle s1">✨</div>
+<div class="sprinkle s2">⭐</div>
+<div class="sprinkle s3">✨</div>
+
+<div class="cherry">🍒</div>
+
+<div class="cut-line"></div>
+
+</div>
+</div>
+
+<div class="file">
+
+<button class="btn yellow" onclick="frost()">
+🍰 FROSTING
+</button>
+
+<button class="btn" onclick="candles()">
+🕯️ CANDLES
+</button>
+
+<button class="btn yellow" onclick="sprinkles()">
+✨ SPRINKLES
+</button>
+
+<button class="btn" onclick="cherry()">
+🍒 CHERRY
+</button>
+
+</div>
+
+<p id="cakeMsg" class="hand">
+Your cake is looking suspiciously naked.
+</p>
+
+<button class="btn yellow" onclick="cutCake()">
+🔪 CUT THE CAKE
+</button>
+
+<div id="cakeDone" style="display:none">
+
+<div class="note">
+
+🎉 CAKE SUCCESSFULLY CUT 🎉
+<br>
+HAPPY BIRTHDAY ALOOOOO 💛💙
+
+</div>
+
+<button class="btn" onclick="next(10)">
+OPEN GIFTS 🎁 →
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 10 GIFTS -->
+
+<section class="page" id="page10">
+
+<div class="card center">
+
+<h2>🎁 MYSTERY GIFTS</h2>
+
+<p>
+Three suspicious boxes.
+Zero actual financial investment.
+Choose wisely.
+</p>
+
+<div class="gift-grid">
+
+<div class="gift" onclick="gift(1)">
+<div class="lid"></div>
+<div class="box"></div>
+<div class="ribbon"></div>
+</div>
+
+<div class="gift" onclick="gift(2)">
+<div class="lid"></div>
+<div class="box" style="background:var(--yellow)"></div>
+<div class="ribbon"></div>
+</div>
+
+<div class="gift" onclick="gift(3)">
+<div class="lid"></div>
+<div class="box"></div>
+<div class="ribbon"></div>
+</div>
+
+</div>
+
+<p id="giftStatus" class="hand">
+🎁 🎁 🎁
+</p>
+
+<div id="giftNext" style="display:none">
+
+<div class="note">
+You opened all three.
+Okay, you're ready.
+</div>
+
+<button class="btn yellow" onclick="next(11)">
+OPEN FINAL LETTER 💌
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- FINAL -->
+
+<section class="page" id="page11">
+
+<div class="card">
+
+<div class="final">
+
+<h2>💌 OKAY BIRTHDAY BOY</h2>
+
+<p class="hand">
+Aloo,
+</p>
+
+<p>
+HAPPY BIRTHDAYYYY 😭😭
+</p>
+
+<p>
+Ngl I made an entire website for you because
+apparently saying "happy birthday" normally
+wasn't enough.
+</p>
+
+<p>
+Tbh I hope you actually have a really good day.
+Eat something good, enjoy yourself,
+and don't let anyone ruin it.
+</p>
+
+<p>
+Also I AM DYING TO SEE YOUR FACE ATP 😭
+</p>
+
+<p>
+The day you finally reveal your face,
+I am gonna sleep like I FOUND THE KEYS TO HEAVEN.
+</p>
+
+<p class="hand" style="font-size:2.3rem;color:var(--yellow)">
+YSJAJAJAKKAKA 😭😭😭
+</p>
+
+<p>
+I HATE YOU for making this face reveal
+into an international investigation.
+</p>
+
+<p class="hand" style="font-size:1.9rem;color:var(--yellow)">
+FIT CHECK SPAM KARNE DENA
+WARNA BAHUT MAARUNGI KUTTEEEE 😭😭
+</p>
+
+<p>
+And honestly, lowk this whole website was
+way too much effort for someone who probably
+just expected a "happy birthday" text.
+</p>
+
+<p>
+But whatever.
+You get what you get.
+Don't get emotional now.
+</p>
+
+<p class="hand" style="font-size:1.9rem;color:var(--yellow)">
+I HATE YOU 😭
+</p>
+
+<p>
+Anyway go enjoy your birthday instead of
+sitting here reading my nonsense.
+</p>
+
+<p class="hand" style="font-size:2.3rem;color:var(--yellow)">
+— Yapo 💛
+</p>
+
+</div>
+
+<div class="center">
+
+<button class="btn yellow" onclick="finalSurprise()">
+ONE LAST THING 👀
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-box" id="modalBox"></div>
+
+</div>
+
+
+<script>
+
+/* NAVIGATION */
+
+function next(n){
+
+  document.querySelectorAll(".page")
+  .forEach(p=>p.classList.remove("active"));
+
+  document.getElementById("page"+n)
+  .classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* START */
+
+function start(){
+
+  document.getElementById("load")
+  .style.width="100%";
+
+  confetti();
+
+  setTimeout(()=>{
+    next(2);
+  },900);
+
+}
+
+
+/* FACE REVEAL */
+
+function uploadBox(){
+
+  document.getElementById("upload")
+  .style.display="block";
+
+}
+
+function escapeNo(){
+
+  let b=document.getElementById("no");
+
+  b.style.position="fixed";
+
+  b.style.left=
+    Math.random()*
+    (window.innerWidth-b.offsetWidth-20)
+    +"px";
+
+  b.style.top=
+    Math.random()*
+    (window.innerHeight-b.offsetHeight-20)
+    +"px";
+
+  b.style.zIndex="50";
+
+}
+
+function photo(e){
+
+  let file=e.target.files[0];
+
+  if(!file)return;
+
+  let reader=new FileReader();
+
+  reader.onload=function(x){
+
+    document.getElementById("preview").innerHTML=`
+
+      <p class="hand" style="font-size:1.6rem">
+
+      LOOK AT YOU ACTUALLY SUBMITTING
+      SOMETHING 😭
+
+      </p>
+
+      <img
+      src="${x.target.result}"
+      style="
+      max-width:100%;
+      max-height:400px;
+      border-radius:15px;
+      border:3px solid var(--blue);
+      "
+      >
+
+    `;
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+
+/* MESSI */
+
+function messi(){
+
+  document.getElementById("messiResult").innerHTML=`
+
+    <div class="note">
+
+    Court decision:
+
+    <br><br>
+
+    You are officially sentenced
+    to hearing about this joke again.
+
+    <br><br>
+
+    No appeals.
+
+    </div>
+
+  `;
+
+}
+
+
+/* APPLICATION */
+
+function application(){
+
+  modal(`
+
+    <h2>
+    📄 APPLICATION REVIEW
+    </h2>
+
+    <p class="hand" style="font-size:1.8rem">
+
+    Application received.
+
+    </p>
+
+    <div class="file">
+
+      <p>
+      <b>Applicant:</b>
+      Yapo
+      </p>
+
+      <p>
+      <b>Position:</b>
+      Professional Aloo-Annoyer™
+      </p>
+
+      <p>
+      <b>Job description:</b>
+      </p>
+
+      <p>
+      Unlimited yapping,
+      unnecessary messages,
+      random nonsense,
+      occasional bullying,
+      and making sure Aloo never gets
+      too comfortable.
+      </p>
+
+      <p>
+      <b>Experience:</b>
+      Unfortunately sufficient.
+      </p>
+
+      <p>
+      <b>Primary skill:</b>
+      Yapping professionally.
+      </p>
+
+      <p>
+      <b>Secondary skill:</b>
+      Making situations 10x more dramatic
+      than they need to be.
+      </p>
+
+      <p>
+      <b>Special qualification:</b>
+      Can turn a normal conversation
+      into complete nonsense within 30 seconds.
+      </p>
+
+      <p>
+      <b>Availability:</b>
+      Whenever I feel like yapping.
+      </p>
+
+      <p>
+      <b>Expected salary:</b>
+      Kinder Joy.
+      Fas fas.
+      </p>
+
+    </div>
+
+    <h3>
+    YOUR DECISION:
+    </h3>
+
+    <button class="btn yellow"
+    onclick="accept()">
+
+    ACCEPT 💛
+
+    </button>
+
+    <button class="btn"
+    onclick="reject()">
+
+    REJECT 😐
+
+    </button>
+
+  `);
+
+}
+
+
+function reject(){
+
+  document.getElementById("modalBox").innerHTML=`
+
+    <div style="font-size:4rem">
+    😭
+    </div>
+
+    <h2>
+    HAWWWWWW
+    </h2>
+
+    <p class="hand"
+    style="font-size:2rem;color:var(--red)">
+
+    HOW CAN YOU DO THAT???
+
+    </p>
+
+    <h3>
+    I HATE YOU 😭
+    </h3>
+
+    <div class="note">
+
+    You don't get to reject
+    the application that easily.
+
+    </div>
+
+    <button class="btn yellow"
+    onclick="application()">
+
+    REVIEW AGAIN
+
+    </button>
+
+  `;
+
+}
+
+
+function accept(){
+
+  confetti();
+
+  document.getElementById("modalBox").innerHTML=`
+
+    <div style="font-size:4rem">
+    🎉
+    </div>
+
+    <h2>
+    OMFGGGGG
+    </h2>
+
+    <p class="hand"
+    style="font-size:2rem;color:var(--blue)">
+
+    APPLICATION ACCEPTED!!!
+
+    </p>
+
+    <div class="file">
+
+      <p>
+      <b>Applicant:</b> Yapo
+      </p>
+
+      <p>
+      <b>Reviewer:</b> Aloo
+      </p>
+
+      <p>
+      <b>Status:</b> ACCEPTED 💛
+      </p>
+
+    </div>
+
+    <h3>
+
+    OMFG SO NOW SEND ME
+    KINDERJOY FAS FAS HAHA 😭
+
+    </h3>
+
+    <button class="btn yellow"
+    onclick="closeModal();appDone()">
+
+    FINE 😭
+
+    </button>
+
+  `;
+
+}
+
+
+function appDone(){
+
+  document.getElementById("appNext")
+  .style.display="block";
+
+}
+
+
+/* CAKE */
+
+function frost(){
+
+  document.querySelector(".cream")
+  .style.background="#9bc7ff";
+
+  document.getElementById("cakeMsg")
+  .innerHTML="BLUE FROSTING ADDED 💙";
+
+}
+
+
+function candles(){
+
+  document.querySelectorAll(".candle")
+  .forEach(x=>{
+    x.style.display="block";
+  });
+
+  document.querySelectorAll(".flame")
+  .forEach(x=>{
+    x.style.display="block";
+  });
+
+  document.getElementById("cakeMsg")
+  .innerHTML="CANDLES!!! 🕯️";
+
+}
+
+
+function sprinkles(){
+
+  document.querySelectorAll(".sprinkle")
+  .forEach(x=>{
+    x.style.display="block";
+  });
+
+  document.getElementById("cakeMsg")
+  .innerHTML="SPRINKLES ✨";
+
+}
+
+
+function cherry(){
+
+  document.querySelector(".cherry")
+  .style.display="block";
+
+  document.getElementById("cakeMsg")
+  .innerHTML="CHERRY 🍒";
+
+}
+
+
+function cutCake(){
+
+  document.querySelector(".cut-line")
+  .style.display="block";
+
+  confetti();
+
+  document.getElementById("cakeDone")
+  .style.display="block";
+
+  document.getElementById("cakeMsg")
+  .innerHTML=
+  "🔪 CAKE CUT SUCCESSFULLY.";
+
+}
+
+
+/* GIFTS */
+
+let gifts=0;
+
+function gift(n){
+
+  gifts++;
+
+  let messages={
+
+    1:`
+
+      <h2>🎁 GIFT #1</h2>
+
+      <p class="hand" style="font-size:1.9rem">
+
+      WAIT FOR IRL GIFTTTT 😭
+
+      </p>
+
+      <p>
+      This box contains approximately
+      ₹0 worth of physical objects.
+      </p>
+
+      <p>
+      But tbh the website took effort,
+      so we're counting it.
+      </p>
+
+    `,
+
+    2:`
+
+      <h2>🎁 GIFT #2</h2>
+
+      <p class="hand"
+      style="font-size:2rem">
+
+      RETURN GIFT DE AB 😍
+
+      </p>
+
+      <p>
+      Deliver paav bhaji asap.
+      </p>
+
+      <p class="hand">
+      No excuses accepted.
+      </p>
+
+    `,
+
+    3:`
+
+      <h2>🎁 GIFT #3</h2>
+
+      <p class="hand"
+      style="font-size:2rem">
+
+      Fine.
+
+      </p>
+
+      <p>
+      Next birthday I might actually
+      come personally and give you something.
+      </p>
+
+      <p class="hand">
+      Don't get too excited though 😭
+      </p>
+
+    `
+
+  };
+
+  modal(
+    messages[n]+`
+
+    <button
+    class="btn yellow"
+    onclick="closeModal()">
+
+    AWWW OKAY 😭
+
+    </button>
+
+    `
+  );
+
+  if(gifts>=3){
+
+    document.getElementById("giftStatus")
+    .innerHTML=
+    "🎁 ✅ &nbsp; 🎁 ✅ &nbsp; 🎁 ✅";
+
+    document.getElementById("giftNext")
+    .style.display="block";
+
+  }
+
+}
+
+
+/* FINAL */
+
+function finalSurprise(){
+
+  modal(`
+
+    <div style="font-size:4rem">
+    👀
+    </div>
+
+    <h2>
+    WAIT.
+    </h2>
+
+    <p>
+    You thought that was it?
+    </p>
+
+    <p class="hand"
+    style="font-size:2rem">
+
+    YSJAJAJAKKAKA NO.
+
+    </p>
+
+    <button
+    class="btn yellow"
+    onclick="finalReveal()">
+
+    WHAT NOW 😭
+
+    </button>
+
+  `);
+
+}
+
+
+function finalReveal(){
+
+  confetti();
+
+  document.getElementById("modalBox").innerHTML=`
+
+    <div style="font-size:4rem">
+    🎉💛💙
+    </div>
+
+    <h2>
+    HAPPY BIRTHDAY ALOO
+    </h2>
+
+    <p class="hand"
+    style="font-size:2rem">
+
+    okay NOW I'm actually done.
+
+    </p>
+
+    <p>
+    Go enjoy your birthday 😭
+    </p>
+
+    <button
+    class="btn yellow"
+    onclick="closeModal()">
+
+    OKAY BYEEE
+
+    </button>
+
+  `;
+
+}
+
+
+/* MODAL */
+
+function modal(content){
+
+  document.getElementById("modalBox")
+  .innerHTML=content;
+
+  document.getElementById("modal")
+  .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+  document.getElementById("modal")
+  .classList.remove("show");
+
+}
+
+
+/* CONFETTI */
+
+function confetti(){
+
+  let things=[
+    "💙","💛","🎉","✨","🎂","🎁","⭐","⚽"
+  ];
+
+  for(let i=0;i<55;i++){
+
+    let x=document.createElement("div");
+
+    x.className="confetti";
+
+    x.innerText=
+    things[Math.floor(Math.random()*things.length)];
+
+    x.style.left=
+    Math.random()*100+"vw";
+
+    x.style.fontSize=
+    12+Math.random()*18+"px";
+
+    x.style.animationDuration=
+    2+Math.random()*3+"s";
+
+    document.body.appendChild(x);
+
+    setTimeout(()=>{
+      x.remove();
+    },5000);
+
+  }
+
+}
+
+
+/* BIRTHDAY MUSIC */
+
+let ctx=null;
+let playing=false;
+let timer=null;
+let index=0;
+
+const notes={
+  G4:392,
+  A4:440,
+  B4:494,
+  C5:523,
+  D5:587,
+  E5:659,
+  F5:698,
+  G5:784
+};
+
+const melody=[
+
+  ["G4",.3],
+  ["G4",.3],
+  ["A4",.6],
+  ["G4",.6],
+  ["C5",.6],
+  ["B4",1],
+
+  ["G4",.3],
+  ["G4",.3],
+  ["A4",.6],
+  ["G4",.6],
+  ["D5",.6],
+  ["C5",1],
+
+  ["G4",.3],
+  ["G4",.3],
+  ["G5",.6],
+  ["E5",.6],
+  ["C5",.6],
+  ["B4",.6],
+  ["A4",1],
+
+  ["F5",.3],
+  ["F5",.3],
+  ["E5",.6],
+  ["C5",.6],
+  ["D5",.6],
+  ["C5",1]
+
+];
+
+
+function playNote(n,d){
+
+  let osc=ctx.createOscillator();
+  let gain=ctx.createGain();
+
+  osc.type="sine";
+  osc.frequency.value=notes[n];
+
+  gain.gain.setValueAtTime(
+    .001,
+    ctx.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .12,
+    ctx.currentTime+.03
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .001,
+    ctx.currentTime+d
+  );
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start();
+  osc.stop(ctx.currentTime+d);
+
+}
+
+
+function song(){
+
+  if(!playing)return;
+
+  let n=melody[index];
+
+  playNote(n[0],n[1]);
+
+  index++;
+
+  if(index>=melody.length)
+    index=0;
+
+  timer=setTimeout(
+    song,
+    n[1]*1000+70
+  );
+
+}
+
+
+function toggleMusic(){
+
+  if(!ctx){
+
+    ctx=new(
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+  }
+
+  if(ctx.state==="suspended")
+    ctx.resume();
+
+  let b=document.getElementById("musicBtn");
+
+  if(!playing){
+
+    playing=true;
+    index=0;
+
+    b.innerText="🔊 PLAYING";
+
+    song();
+
+  }else{
+
+    playing=false;
+
+    clearTimeout(timer);
+
+    b.innerText="🎵 PLAY BIRTHDAY SONG";
+
+  }
+
+}
+
+</script>
+
+</body>
+  </html>
